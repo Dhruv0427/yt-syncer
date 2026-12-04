@@ -1,0 +1,14 @@
+{
+  "name": "yt-syncer",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev:server": "npm run dev -w @yt-syncer/server",
+    "dev:mobile": "npm run dev -w @yt-syncer/mobile",
+    "build:extension": "npm run build -w @yt-syncer/extension",
+    "dev": "concurrently -n server,mobile -c purple,blue \"npm:dev:server\" \"npm:dev:mobile\"",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": { "concurrently": "^9.0.1", "typescript": "^5.6.3" }
+}

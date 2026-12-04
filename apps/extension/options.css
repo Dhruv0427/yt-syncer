@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+  font-family: Segoe UI, sans-serif;
+  background: #0a0a0c;
+  color: #f4f4f5;
+}
+
+body {
+  min-width: 360px;
+  margin: 0;
+  padding: 48px 24px;
+}
+
+main {
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid #8b5cf655;
+  border-radius: 16px;
+  background: #8b5cf622;
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
+h1, p { margin: 0; }
+h1 { font-size: 20px; }
+header p, .footnote { color: #71717a; font-size: 13px; }
+header p { margin-top: 4px; }
+
+.card {
+  padding: 24px;
+  border: 1px solid #ffffff12;
+  border-radius: 20px;
+  background: #16161a;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #71717a;
+}
+
+#connection-status[data-state="connected"] { color: #6ee7b7; }
+#connection-status[data-state="connected"] + .dot { background: #34d399; }
+#connection-status[data-state="unauthorized"],
+#connection-status[data-state="revoked"] { color: #fda4af; }
+#connection-status[data-state="unauthorized"] + .dot,
+#connection-status[data-state="revoked"] + .dot { background: #fb7185; }
+
+#connection-message {
+  min-height: 38px;
+  margin-top: 9px;
+  color: #a1a1aa;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+dl { margin: 22px 0; }
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid #ffffff0d;
+  font-size: 13px;
+}
+dt { color: #71717a; }
+dd { max-width: 70%; margin: 0; overflow-wrap: anywhere; text-align: right; }
+
+.actions { display: flex; gap: 10px; }
+button {
+  flex: 1;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #7c3aed;
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #8b5cf6; }
+button.secondary { border: 1px solid #ffffff20; background: transparent; color: #d4d4d8; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+.footnote { margin-top: 16px; text-align: center; }

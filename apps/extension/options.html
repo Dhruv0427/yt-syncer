@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YT Syncer Extension</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mark">YT</div>
+        <div>
+          <h1>YT Syncer</h1>
+          <p>Chrome extension connection</p>
+        </div>
+      </header>
+      <section class="card">
+        <div class="status-row">
+          <span id="connection-status" data-state="starting">Starting</span>
+          <span class="dot" aria-hidden="true"></span>
+        </div>
+        <p id="connection-message" aria-live="polite">Checking the local server…</p>
+        <dl>
+          <div><dt>Extension ID</dt><dd id="extension-id"></dd></div>
+          <div><dt>Open YouTube tabs</dt><dd id="tab-count">0</dd></div>
+          <div><dt>Backend</dt><dd>127.0.0.1:3000</dd></div>
+        </dl>
+        <div class="actions">
+          <button id="connect" type="button">Connect / retry</button>
+          <button id="disconnect" type="button" class="secondary" disabled>Revoke session</button>
+        </div>
+      </section>
+      <p class="footnote">Only the extension ID configured by the laptop host can authenticate.</p>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
